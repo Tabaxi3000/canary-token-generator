@@ -1,0 +1,188 @@
+// ===================
+// bulk.module.scss
+// ===================
+
+@use '../../styles/tokens' as *;
+@use '../../styles/fonts' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: $space-4;
+  padding-block-end: $space-8;
+  gap: $space-6;
+
+  @include breakpoint-up('md') {
+    padding-inline: $space-8;
+    gap: $space-8;
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding-block-start: $space-6;
+  max-inline-size: 52rem;
+}
+
+.index {
+  font-family: $font-mono;
+  font-size: $font-size-3xs;
+  letter-spacing: $tracking-wider;
+  text-transform: uppercase;
+  color: $ink-mute;
+  margin: 0;
+}
+
+.headline {
+  font-family: $font-display;
+  font-size: clamp(2.25rem, 8vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: $ink;
+  margin: 0;
+}
+
+.purpose {
+  font-family: $font-sans;
+  font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+  line-height: $line-height-snug;
+  color: $ink;
+  margin: 0;
+
+  code {
+    font-family: $font-mono;
+    font-size: 0.9em;
+  }
+}
+
+.back {
+  align-self: flex-start;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $tracking-wider;
+  text-transform: uppercase;
+  color: $ink;
+  text-decoration: none;
+  border-block-end: $hairline solid $ink;
+  padding-block-end: $space-0-5;
+
+  &:hover {
+    color: $alarm;
+    border-block-end-color: $alarm;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-3;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $tracking-wider;
+  text-transform: uppercase;
+  color: $ink;
+  margin: 0;
+  padding-block-end: $space-2;
+  border-block-end: $hairline-bold solid $rule;
+}
+
+.count {
+  font-size: $font-size-3xs;
+  color: $ink-mute;
+
+  &[data-over='true'] {
+    color: $alarm;
+  }
+}
+
+.select,
+.textarea {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  color: $ink;
+  background-color: $paper-deep;
+  border: $hairline solid $rule;
+  padding-block: $space-2;
+  padding-inline: $space-3;
+  inline-size: 100%;
+
+  &:focus-visible {
+    outline: none;
+    border-color: $ink;
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-block-size: 8rem;
+  line-height: $line-height-snug;
+}
+
+.subgrid {
+  display: grid;
+  gap: $space-3;
+
+  @include breakpoint-up('sm') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rowTools {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.submitRow {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  align-items: flex-start;
+
+  @include breakpoint-up('sm') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.note {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $ink-soft;
+  margin: 0;
+  max-inline-size: 32rem;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
